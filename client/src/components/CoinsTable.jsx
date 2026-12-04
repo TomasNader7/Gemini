@@ -4,6 +4,8 @@ import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { Container, Typography, TextField, TableContainer, LinearProgress, Table, TableHead, TableRow, TableCell, TableBody, Pagination } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 import { numberWithCommas } from './Banner/Carousel';
+import LivePrice from '../live/LivePrice';
+import FeedStatus from '../live/FeedStatus';
 
 const darkTheme = createTheme({
     palette: {
@@ -53,6 +55,7 @@ const CoinsTable = () => {
                     style={{ marginBottom: 20, width: "100%" }}
                     onChange={(e) => setSearch(e.target.value)}
                 />
+                <FeedStatus />
                 <TableContainer>
                     {
                         loading ? (
@@ -82,7 +85,7 @@ const CoinsTable = () => {
                                     {handleSearch()
                                         .slice((page - 1) * 10, (page - 1) * 10 + 10)
                                         .map(row => {
-                                            const profit = row.price_change_percentage_24 > 0;
+                                            const profit = row.price_change_percentage_24h > 0;
 
                                             return (
                                                 <TableRow
@@ -124,13 +127,12 @@ const CoinsTable = () => {
                                                         </div>
                                                     </TableCell>
                                                     <TableCell align="right">
-                                                        {symbol}{" "}
-                                                        {numberWithCommas(row.current_price.toFixed(2))}
+                                                        <LivePrice coinSymbol={row.symbol} snapshot={row.current_price} currencySymbol={symbol} />
                                                     </TableCell>
                                                     <TableCell
                                                         align="right"
                                                         style={{
-                                                            color: profit > 0 ? "rgb(14, 203, 129)" : "red",
+                                                            color: profit ? "rgb(14, 203, 129)" : "red",
                                                             fontWeight: 500,
                                                         }}
                                                     >

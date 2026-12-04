@@ -4,6 +4,7 @@ import { CryptoState } from '../CryptoContext';
 import axios from 'axios';
 import { SingleCoin } from '../config/api';
 import CoinInfo from '../components/CoinInfo';
+import LivePrice from '../live/LivePrice';
 import { Box, Typography, LinearProgress, Button } from "@mui/material";
 import parse from 'html-react-parser';
 import { numberWithCommas } from '../components/Banner/Carousel';
@@ -172,10 +173,7 @@ const CoinPage = () => {
                         </Typography>
                         &nbsp; &nbsp;
                         <Typography variant="h5" sx={{ fontFamily: "Montserrat" }}>
-                            {symbol}{" "}
-                            {numberWithCommas(
-                                coin?.market_data.current_price[currency.toLowerCase()]
-                            )}
+                            <LivePrice coinSymbol={coin?.symbol} snapshot={coin?.market_data.current_price[currency.toLowerCase()]} currencySymbol={symbol} />
                         </Typography>
                     </Box>
 

@@ -5,8 +5,13 @@ import Header from "./components/Header";
 import Homepage from "./pages/Homepage";
 import CoinPage from "./pages/CoinPage";
 import Alert from "./components/Alert";
+import { CryptoState } from "./CryptoContext";
+import { useCoinbaseFeed } from "./live/liveStore";
 
 function App() {
+    const { coins, currency } = CryptoState();
+    useCoinbaseFeed(coins, currency);
+
     return (
         <BrowserRouter>
             <Box
